@@ -13,7 +13,7 @@ add name=ospf-v2 router-id=10.0.12.2
 add instance=ospf-v2 name=backbone
 /snmp community
 set [ find default=yes ] read-access=no
-add addresses=192.168.56.102/32 name=TopoRead2026
+# SNMP community omitted from public export; configure a private read-only value locally.
 /ip neighbor discovery-settings
 set discover-interface-list=all
 /ip address
