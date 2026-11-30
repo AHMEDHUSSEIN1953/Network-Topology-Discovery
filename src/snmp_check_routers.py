@@ -1,4 +1,6 @@
 import asyncio
+from snmp_config import get_snmp_community
+
 from pysnmp.hlapi.v3arch.asyncio import (
     CommunityData,
     ContextData,
@@ -17,6 +19,7 @@ ROUTERS = {
 }
 
 async def main():
+    community = get_snmp_community()
     engine = SnmpEngine()
 
     for name, address in ROUTERS.items():
@@ -28,7 +31,7 @@ async def main():
 
         error, status, index, values = await get_cmd(
             engine,
-            CommunityData("TopoRead2026", mpModel=1),
+            CommunityData(community, mpModel=1),
             target,
             ContextData(),
             ObjectType(ObjectIdentity("1.3.6.1.2.1.1.1.0")),

@@ -213,7 +213,9 @@ def main():
         label="GNS3 Cloud\nVirtualBox Host-only\n192.168.56.0/24",
         pos="-4,0!",
         pin="true",
-        shape="cloud",
+        # `cloud` is not a built-in Graphviz node shape; an ellipse avoids
+        # Graphviz's fallback-to-box warning while keeping the Cloud distinct.
+        shape="ellipse",
         style="filled",
         fillcolor="#E8F8F5",
         color="#148F77",

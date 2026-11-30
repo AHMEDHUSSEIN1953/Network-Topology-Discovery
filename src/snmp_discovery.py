@@ -13,8 +13,7 @@ from pysnmp.hlapi.v3arch.asyncio import (
     get_cmd,
     walk_cmd,
 )
-
-COMMUNITY = "TopoRead2026"
+from snmp_config import get_snmp_community
 
 ROUTERS = {
     "MikroTik-1": "192.168.56.105",
@@ -37,10 +36,10 @@ TABLES = {
     "arp": "1.3.6.1.2.1.4.22.1",
 }
 
-async def get_scalar(engine, target, oid):
+async def get_scalar(engine, target, oid, community):
     error, status, index, values = await get_cmd(
         engine,
-        CommunityData(COMMUNITY, mpModel=1),
+        CommunityData(community, mpModel=1),
         target,
         ContextData(),
         ObjectType(ObjectIdentity(oid)),
@@ -52,11 +51,11 @@ async def get_scalar(engine, target, oid):
         raise RuntimeError(f"SNMP status {status}, index {index}")
     return values[0][1].prettyPrint() if values else None
 
-async def walk_table(engine, target, root_oid):
+async def walk_table(engine, target, root_oid, community):
     rows = []
     async for error, status, index, bindings in walk_cmd(
         engine,
-        CommunityData(COMMUNITY, mpModel=1),
+        CommunityData(community, mpModel=1),
         target,
         ContextData(),
         ObjectType(ObjectIdentity(root_oid)),
@@ -76,6 +75,7 @@ async def walk_table(engine, target, root_oid):
     return rows
 
 async def main():
+    community = get_snmp_community()
     engine = SnmpEngine()
     result = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -98,10 +98,14 @@ async def main():
             )
 
             for name, oid in SCALARS.items():
-                router["system"][name] = await get_scalar(engine, target, oid)
+                router["system"][name] = await get_scalar(
+                    engine, target, oid, community
+                )
 
             for name, oid in TABLES.items():
-                router["tables"][name] = await walk_table(engine, target, oid)
+                router["tables"][name] = await walk_table(
+                    engine, target, oid, community
+                )
 
             print(
                 f"[OK] {router_name} {address}: "
