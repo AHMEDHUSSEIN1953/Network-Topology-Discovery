@@ -152,12 +152,22 @@ activemq-data/
 # Environments
 .env
 .envrc
+.env.*
+!.env.example
 .venv
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+
+# Local credentials and private keys
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+.ssh/
 
 # Spyder project settings
 .spyderproject
