@@ -14,7 +14,7 @@ This log gives the instructor a chronological account of the work performed on t
 
 ## 2. Runtime environment and Alpine management path
 
-The user reported GNS3 2.2.61, QEMU 3.1.0, VirtualBox 7.2.22 r175245, and Alpine Linux 3.24.3. The exact CHR image filename and QEMU template resource settings still need to be recorded for full reproducibility.
+The user reported GNS3 2.2.61, QEMU 3.1.0, VirtualBox 7.2.22 r175245, and Alpine Linux 3.24.3. The CHR image filename and QEMU template resource settings were later documented from the user's screenshots in section 11.
 
 Commands shown in the Alpine terminal output:
 
@@ -75,9 +75,9 @@ python src/add_neighbor_protocols.py
 
 The SNMP discovery completed for all four routers. The initial full capture reported six interface rows and 18 LLDP rows per router, with ARP table row counts of 16, 12, 8, and 8. The SSH collector ultimately returned two router neighbors per router, using CDP, LLDP, and MNDP. One early SSH attempt to MikroTik-3 timed out; a focused query to that router succeeded, and the full collector was rerun successfully on all four.
 
-After pings from the remaining PCs, a refreshed capture generated at **2026-11-30 16:51:40 UTC** contained all six VPCS addresses in the expected branch ARP tables: PC1/PC2 behind MikroTik-2, PC3/PC4 behind MikroTik-3, and PC5/PC6 behind MikroTik-4. All four router records retained two SSH neighbors each.
+After pings from the remaining PCs, a refreshed capture generated at **2026-11-30 13:51:40 UTC** (16:51:40 Baghdad time) contained all six VPCS addresses in the expected branch ARP tables: PC1/PC2 behind MikroTik-2, PC3/PC4 behind MikroTik-3, and PC5/PC6 behind MikroTik-4. All four router records retained two SSH neighbors each.
 
-The previous captures were kept separately in `outputs/discovery-before-live.json` and `outputs/discovery-before-all-hosts-refresh.json`; the active repository `discovery.json` is the refreshed capture.
+Earlier captures were temporarily staged as `outputs/discovery-before-live.json` and `outputs/discovery-before-all-hosts-refresh.json` during the work. The `outputs/` staging folder is not included in the published repository; the committed `discovery.json` is the refreshed capture.
 
 ## 6. Connectivity and endpoint visibility
 
@@ -98,7 +98,7 @@ Rendering command:
 python src/render_corrected_topology.py
 ```
 
-The reviewed image is `docs/topology_corrected.png` and is also copied to `outputs/topology_corrected.png`.
+The reviewed image is `docs/topology_corrected.png`. A working copy was also staged under `outputs/`, which is not included in the published repository.
 
 ## 8. Current completion state
 
@@ -131,3 +131,4 @@ On 2026-11-30, the user supplied screenshots of the local GNS3 template's Genera
 Before preparing the GitHub update, the current RouterOS exports and manual query guide were reviewed for the previously exposed SNMP value. The value was removed from all four `.rsc` exports and from the manual query example; the exports now instruct administrators to configure a private read-only community locally. The replacement community was not added to any file. `.gitignore` was strengthened for local environment files and private keys. The public community value was already rotated on the routers before this cleanup.
 
 The GNS3 archive was also inspected for retained router state. Four QEMU disk overlays were removed while preserving the 14-node/14-link canvas and all six VPCS startup files. The public archive therefore requires the external CHR base image and fresh local router disks; the sanitized `.rsc` exports can then be applied to the new routers. This keeps the old router state out of the downloadable project. The archive structure was statically checked, but a separate re-import and start of the sanitized archive was not performed.
+

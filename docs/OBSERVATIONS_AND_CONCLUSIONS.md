@@ -13,15 +13,15 @@ The observations below come from the repository documentation, RouterOS exports,
 - PySNMP 7.1.22 and Python Graphviz 0.21 were installed in the Alpine project's `.venv` after the initial missing-package check.
 - The updated SNMP collector files were copied to Alpine and passed `python -m py_compile`; the helper import is present. This does not test SNMP communication.
 - The first live SNMP reachability check timed out, then the check succeeded against all four routers after the community was correctly entered at the hidden prompt. Each router returned RouterOS CHR 7.24.6 (long-term), and a later full table discovery succeeded on all four.
-- A subsequent SNMP discovery run succeeded on all four routers: six interface rows and 18 LLDP rows per router, with ARP row counts of 16, 12, 8, and 8. The live `discovery.json` (generated **2026-11-30 15:59:59 UTC**) was copied into the repository; the previous snapshot is preserved in `outputs/discovery-before-live.json`.
+- An earlier SNMP discovery run succeeded on all four routers: six interface rows and 18 LLDP rows per router, with ARP row counts of 16, 12, 8, and 8. That capture was superseded after the remaining PCs generated traffic. Earlier captures were temporarily staged under `outputs/`, but that working folder is not included in the published repository.
 - The final SSH neighbor collection succeeded on all four routers, with two neighbors per router reported through CDP, LLDP, and MNDP. Each router's live JSON record contains two SSH-discovered neighbors.
 - MikroTik-1 reports SNMP enabled, and its community policy includes a read-only `security=none` entry allowing Alpine's `192.168.56.102/32` source. Its IPv4 input-filter and raw-table counts are both zero. The earlier community value was exposed in a screenshot; the user replaced it on all four routers, removed the old entries only after validation, and confirmed the collector still returned `[OK]` on all four. The replacement value is omitted from project files.
-- The refreshed JSON (2026-11-30 16:51:40 UTC) contains all six VPCS addresses in their expected branch ARP tables, with two SSH neighbors on each router. The regenerated 633,998-byte PNG was visually reviewed and shows all six PCs connected to their expected switches, along with the four-router transit topology and the three LAN switches.
+- The refreshed JSON (2026-11-30 13:51:40 UTC; 16:51:40 Baghdad time) contains all six VPCS addresses in their expected branch ARP tables, with two SSH neighbors on each router. The regenerated 633,998-byte PNG was visually reviewed and shows all six PCs connected to their expected switches, along with the four-router transit topology and the three LAN switches.
 - The user-started topology screenshot showed green link indicators, PC1 reached its gateway (`192.168.110.1`) in five replies, and Alpine reached MikroTik-1 (`192.168.56.105`) in three replies with no packet loss. Alpine also pinged the three routed router targets successfully (two replies each); its route lookup for `10.0.24.2` selected MikroTik-1 as the next hop.
 - On **2026-11-30**, the user reported that all tested local gateway/peer pings and PC1's cross-LAN pings to PC3 and PC5 succeeded. The console output was not included, so this is recorded as a user-reported result.
 - The six VPCS startup files match the documented /24 addresses and branch gateways.
 - The four RouterOS exports contain the documented transit and LAN addressing, and their OSPF network statements include the transit links, LANs, and MikroTik-1's passive management network.
-- The original baseline capture, now preserved as `outputs/discovery-before-live.json`, was generated at **2026-11-04 20:48:55 UTC**. The repository's `discovery.json` has since been refreshed from the live lab.
+- The original baseline capture dates from **2026-11-04** and was retained temporarily during local work; it is not included in the published repository. The committed `discovery.json` is the refreshed capture described above.
 - Static validation of the archive, VPCS files, RouterOS exports, discovery record count, switch VLAN settings, and Python syntax passed on **2026-11-30**. Initial GNS3, PC1-to-gateway, Alpine-to-router, dependency, full SNMP, SNMP community rotation, SSH collection, image generation, ARP visibility, user-reported branch connectivity, and VLAN mismatch/recovery checks also passed. See [BEHAVIOR_TESTS.md](BEHAVIOR_TESTS.md).
 
 ## Conclusions
@@ -39,3 +39,4 @@ Basic SNMP `sysDescr` GETs, full table collection, SSH neighbor collection, all 
 ## Remaining optional experiment
 
 No required evidence remains for the requested scope. The optional L9 per-router SNMP failure-handling experiment should be performed only in a restorable duplicate lab.
+

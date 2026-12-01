@@ -4,7 +4,7 @@
 
 This inventory records the lab represented by the repository and its packaged GNS3 project. It is based on `README.md`, `docs/LAB_SETUP.md`, the four RouterOS text exports in `configs/`, the GNS3 archive, and the metadata in `discovery.json`.
 
-The committed discovery capture was generated at **2026-11-04 20:48:55 UTC**. It is a saved snapshot, not proof that its values have not changed. On **2026-11-30**, the user started the GNS3 topology and verified basic reachability from PC1 and Alpine; see [BEHAVIOR_TESTS.md](BEHAVIOR_TESTS.md) for the live results and remaining checks.
+The committed discovery capture was generated at **2026-11-30 13:51:40 UTC** (16:51:40 in Baghdad, UTC+03:00). It is a saved snapshot, not proof that its values have not changed. On **2026-11-30**, the user started the GNS3 topology and verified basic reachability from PC1 and Alpine; see [BEHAVIOR_TESTS.md](BEHAVIOR_TESTS.md) for the live results and remaining checks.
 
 ## Virtual lab components
 
@@ -89,3 +89,4 @@ The three VPCS default gateways are the matching router addresses shown above. T
 
 - [Lab setup and connectivity notes](LAB_SETUP.md)
 - [Project overview and run instructions](../README.md)
+
